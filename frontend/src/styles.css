@@ -214,6 +214,8 @@ h1 { margin: 2px 0 6px; font-size: 30px; letter-spacing: -0.5px; }
 .answer-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
 .answer-tag { display: inline-block; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--teal); border: 1px solid #2c6e5f; border-radius: 999px; padding: 2px 9px; }
 .ds-badge { font-size: 11px; font-weight: 700; color: var(--muted); background: var(--panel-2); border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px; }
+.live-badge { font-size: 10.5px; font-weight: 800; color: #06263a; background: linear-gradient(90deg, var(--teal), var(--blue)); border-radius: 999px; padding: 3px 10px; }
+.live-note { color: var(--muted); font-size: 12.5px; margin-top: 10px; animation: pulse 1.4s infinite; }
 .agent-answer p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text); }
 
 .pipeline { display: flex; flex-direction: column; gap: 12px; }

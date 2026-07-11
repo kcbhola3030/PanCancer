@@ -3,6 +3,7 @@ import cors from "cors";
 import { listCancers, listGenes, getCohort, MODE } from "./craftService.js";
 import { builderMeta, buildCohort, exportCsv } from "./cohortBuilder.js";
 import { agentExamples, agentAsk } from "./agentService.js";
+import { liveAsk } from "./liveAgent.js";
 
 const app = express();
 const PORT = process.env.PORT || 5174;
@@ -48,7 +49,24 @@ app.get("/api/builder/export.csv", (req, res) => {
 
 // ---- Natural-language Agent (Craft-orchestrated) ----
 app.get("/api/agent/examples", (_req, res) => res.json({ examples: agentExamples() }));
-app.get("/api/agent/ask", (req, res) => res.json(agentAsk(req.query.q || "")));
+
+// Cache-first: curated/example questions answer instantly. Anything else goes LIVE
+// through Craft (generate_sql → execute_query → generate_plotly_chart) — slower (~30-60s).
+app.get("/api/agent/ask", async (req, res) => {
+  const q = req.query.q || "";
+  const cached = agentAsk(q);
+  if (cached.matched) return res.json({ ...cached, live: false });
+  try {
+    const run = await liveAsk(q);
+    return res.json({ matched: true, live: true, run });
+  } catch (err) {
+    return res.json({
+      matched: false,
+      message: `The live Craft agent couldn't complete that question (${err.message}). Try an example question below, or rephrase.`,
+      examples: agentExamples(),
+    });
+  }
+});
 
 app.get("/api/cancers", (_req, res) => {
   res.json({ cancers: listCancers() });

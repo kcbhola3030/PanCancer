@@ -81,7 +81,7 @@ export default function AgentConsole() {
     <div className="agent">
       <div className="agent-intro">
         <h3>Ask the data in plain English</h3>
-        <p>Your question is orchestrated through Craft — <b>resolve_term → generate_sql → execute_query → generate_plotly_chart</b> — and the agent shows every step, the SQL it ran, and the answer.</p>
+        <p>Your question is orchestrated through Craft — <b>resolve_term → generate_sql → execute_query → generate_plotly_chart</b> — and the agent shows every step, the SQL it ran, and the answer. Example questions answer instantly; <b>any other question runs live against Craft</b> (~30–60s).</p>
       </div>
 
       <div className="ask-bar">
@@ -89,6 +89,7 @@ export default function AgentConsole() {
           placeholder="e.g. Which mutated gene is linked to the longest survival in lower-grade glioma?" />
         <button className="ask-btn" onClick={() => ask()} disabled={running}>{running ? "Running…" : "Ask"}</button>
       </div>
+      {running && <div className="live-note">Running the Craft pipeline… new questions query Snowflake live and can take ~30–60s.</div>}
 
       <div className="chips">
         {examples.map((ex) => (
@@ -108,6 +109,7 @@ export default function AgentConsole() {
             <div className="agent-answer">
               <div className="answer-head">
                 <span className="answer-tag">Answer</span>
+                {result.live && <span className="live-badge">⚡ LIVE via Craft</span>}
                 <span className="ds-badge">🔗 {CONN_LABEL[result.run.connection] || result.run.connection}</span>
               </div>
               <p>{result.run.answer}</p>
